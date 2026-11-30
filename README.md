@@ -8,3 +8,5 @@ Status: ingestion, features, baseline and first model. Dashboard is not built ye
     python -m src.ingest E2024 E2025 E2026
 
 Baseline: `python -m src.baseline`. Model: `python -m src.model`, then `python -m src.model --test`. Ingestion uses only the standard library.
+
+Export for Tableau: `python -m src.export`. Daily retraining: `python -m src.daily`.
