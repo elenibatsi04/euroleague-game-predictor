@@ -20,7 +20,7 @@ def test_current_and_future_games_do_not_leak():
 
     def features_at_game_5(data):
         out = build_features(data)
-        cols = [c for c in out.columns if "roll" in c or "allowed" in c]
+        cols = [c for c in out.columns if any(k in c for k in ("roll", "allowed", "avg_all", "per_min"))]
         return out[out["game_code"] == 5].sort_values("player_id")[cols].reset_index(drop=True)
 
     pd.testing.assert_frame_equal(features_at_game_5(df), features_at_game_5(changed))

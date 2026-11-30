@@ -33,6 +33,12 @@ def build_features(df: pd.DataFrame) -> pd.DataFrame:
                 lambda s: s.shift(1).rolling(window, min_periods=1).mean()
             )
 
+    # Longer history and per-minute production
+    for col in TARGETS + ["minutes"]:
+        df[f"{col}_avg_all"] = by_player[col].transform(lambda s: s.shift(1).expanding().mean())
+    for col in TARGETS:
+        df[f"{col}_per_min_10"] = df[f"{col}_roll_10"] / df["minutes_roll_10"].where(df["minutes_roll_10"] > 0)
+
     # What each team allowed in its previous 10 games
     allowed = (
         df.groupby(["opponent", "season", "game_code", "game_date"], as_index=False)[TARGETS]
