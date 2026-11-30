@@ -1,0 +1,4 @@
+data/raw/*.json
+data/*.db
+__pycache__/
+.venv/
