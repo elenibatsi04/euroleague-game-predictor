@@ -43,7 +43,7 @@ def upcoming_games(schedule: list, played_codes: set, now: pd.Timestamp, days: i
     return pd.DataFrame(rows, columns=["game_code", "kickoff_utc", "round", "home", "away", "venue"])
 
 
-def project(df: pd.DataFrame, games: pd.DataFrame, season: str) -> pd.DataFrame:
+def project(df: pd.DataFrame, games: pd.DataFrame, season: str, quantiles=QUANTILES) -> pd.DataFrame:
     if games.empty:
         return pd.DataFrame()
     known = set(df["team"])
@@ -76,16 +76,18 @@ def project(df: pd.DataFrame, games: pd.DataFrame, season: str) -> pd.DataFrame:
     frames = []
     for target in TARGETS:
         preds = []
-        for q in QUANTILES:
+        for q in quantiles:
             model = HistGradientBoostingRegressor(
                 loss="quantile", quantile=q, max_iter=200, learning_rate=0.03,
                 max_leaf_nodes=15, min_samples_leaf=50, early_stopping=False, random_state=42)
             model.fit(train[FEATURES], train[target])
             preds.append(model.predict(fut[FEATURES]))
-        low, mid, high = np.sort(np.column_stack(preds), axis=1).T
+        ordered = np.sort(np.column_stack(preds), axis=1)  # fixes quantile crossing
         out = fut[["game_date", "game_code", "round", "venue", "player_id", "player", "team", "opponent", "is_home"]].copy()
+        out["round"] = out["round"].astype(int)
         out["stat"] = target
-        out["p10"], out["p50"], out["p90"] = low.round(1), mid.round(1), high.round(1)
+        for i, q in enumerate(quantiles):
+            out[f"p{int(round(q * 100))}"] = ordered[:, i].round(1)
         out["last10_avg"] = fut[f"{target}_roll_10"].round(1)
         out["season_avg"] = fut[f"{target}_avg_all"].round(1)
         frames.append(out)

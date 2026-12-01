@@ -2,3 +2,7 @@ data/raw/*.json
 data/*.db
 __pycache__/
 .venv/
+.DS_Store
+ios/*.xcodeproj/
+ios/build/
+xcuserdata/

@@ -1,0 +1,20 @@
+name: EuroLeagueStatPredictor
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  EuroLeagueStatPredictor:
+    type: application
+    platform: iOS
+    sources:
+      - EuroLeagueStatPredictor
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.EuroLeagueStatPredictor
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_CFBundleDisplayName: "EuroLeague Predictor"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        TARGETED_DEVICE_FAMILY: "1"
