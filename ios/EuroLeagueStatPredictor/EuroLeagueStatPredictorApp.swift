@@ -6,7 +6,7 @@ struct EuroLeagueStatPredictorApp: App {
 
     var body: some Scene {
         WindowGroup {
-            PlayerListView()
+            GameListView()
                 .environment(store)
                 .task { await store.refresh() }
         }
