@@ -5,9 +5,14 @@ Forecasts EuroLeague players' **points, rebounds and assists** for upcoming game
 gradient-boosting models, and publishes the results in a Tableau Public dashboard and a SwiftUI iOS app.
 Projections refresh automatically every day.
 
-![App: games by round](docs/app-games.png)
-![App: player projection](docs/app-player.png)
-![Dashboard](docs/dashboard.png)
+<img width="603" height="1311" alt="image" src="https://github.com/user-attachments/assets/322c77b9-0e2f-414d-a3ad-66d0284e8e5e" />
+
+<img width="603" height="1311" alt="image" src="https://github.com/user-attachments/assets/e1f10559-46d8-4500-a571-33b00b1f19e6" />
+
+<img width="603" height="1311" alt="image" src="https://github.com/user-attachments/assets/c4d4575c-6d0a-4dd0-8dde-98785d113603" />
+
+<img width="603" height="1311" alt="image" src="https://github.com/user-attachments/assets/580c0e22-6cd3-4821-aa23-315f120a8bee" />
+
 
 ## Results
 
