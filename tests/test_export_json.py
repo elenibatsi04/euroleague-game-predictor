@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 
 import pandas as pd
 
-from src.export_json import QUANTILES5, display_name, to_payload
+from src.export_json import QUANTILES5, app_player_id, display_name, to_payload
 from src.features import build_features  # noqa: F401
 from src.upcoming import project, upcoming_games
 from tests.test_upcoming import NOW, history, schedule
@@ -41,3 +41,11 @@ def test_recent_games_are_newest_first_and_before_the_next_game():
 
 def test_display_name():
     assert display_name("BLAKENEY, ANTONIO") == "Antonio Blakeney"
+
+
+def test_player_ids_with_letters_still_get_a_number():
+    assert app_player_id("P007200") == 7200
+    assert app_player_id("P007200   ") == 7200
+    odd = app_player_id("PJUJ")
+    assert odd >= 10_000_000_000 and odd == app_player_id("PJUJ")
+    assert odd != app_player_id("PABC")

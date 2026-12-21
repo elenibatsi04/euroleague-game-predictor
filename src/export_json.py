@@ -5,6 +5,7 @@
 """
 import argparse
 import json
+import zlib
 from datetime import datetime, timezone
 
 import pandas as pd
@@ -21,6 +22,16 @@ ASSUMPTIONS = (
     "Injuries, rest decisions and lineup news are not known to the model. Games played "
     "away from a team's usual arena are still labelled home or away as the schedule lists them."
 )
+
+
+def app_player_id(player_id: str) -> int:
+    """The app needs a whole-number id. 'P007200' keeps its number (7200). An id that
+    contains letters gets a stable number from a checksum, kept far above the real ones."""
+    clean = player_id.strip()
+    digits = clean.lstrip("P")
+    if digits.isdigit():
+        return int(digits)
+    return 10_000_000_000 + zlib.crc32(clean.encode())
 
 
 def display_name(raw: str) -> str:
@@ -48,7 +59,7 @@ def to_payload(df: pd.DataFrame, result: pd.DataFrame, generated_at: datetime) -
             "stats": {t.upper(): float(g[t]) for t in TARGETS},
         } for _, g in history.iterrows()]
         players.append({
-            "id": int(pid.lstrip("P")),
+            "id": app_player_id(pid),
             "name": display_name(first["player"]),
             "team": first["team"],
             "next_game": {
@@ -61,6 +72,8 @@ def to_payload(df: pd.DataFrame, result: pd.DataFrame, generated_at: datetime) -
             "projection": projection,
             "recent": recent,
         })
+    if len({p["id"] for p in players}) != len(players):
+        raise ValueError("Two players ended up with the same app id")
     players.sort(key=lambda p: p["name"])
     last = df["game_date"].max().strftime("%Y-%m-%d")
     return {
